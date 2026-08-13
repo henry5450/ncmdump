@@ -146,6 +146,19 @@ cmake -DCMAKE_BUILD_TYPE=Release -B build
 cmake --build build -j$(nproc)
 ```
 
+### Termux
+
+```shell
+# 安装taglib
+pkg install taglib
+
+# 配置项目
+cmake -DCMAKE_BUILD_TYPE=Release -B build
+
+# 编译项目
+cmake --build build -j$(nproc)
+```
+
 ---
 
 你可以在 `build` 文件夹下找到编译好的二进制文件，以及一个可供其它项目使用的动态库(Windows Only)，使用方法见仓库的 `example` 文件夹
