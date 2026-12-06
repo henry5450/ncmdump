@@ -9,3 +9,5 @@ build
 cmake-build-*
 
 vcpkg_installed
+build-android
+tmp

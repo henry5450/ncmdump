@@ -159,6 +159,36 @@ cmake -DCMAKE_BUILD_TYPE=Release -B build
 cmake --build build -j$(nproc)
 ```
 
+### Android（NDK 原生，无需 Termux）
+
+使用 Android NDK 交叉编译出原生可执行文件，只依赖 Android 系统自带的 `libc`、`libm`、`libdl`、`libz`，可以直接在设备的 shell 中运行，不需要 Termux 环境。
+
+准备：
+
+- [Android NDK](https://developer.android.com/ndk/downloads)（r27 及以上）
+- CMake、curl
+
+```shell
+# 设置 NDK 路径并按需选择 ABI（默认 arm64-v8a）
+ANDROID_NDK_HOME=/path/to/android-ndk ./build-android.sh
+
+# 可选：同时构建多个 ABI、指定最低 API（默认 21，即 Android 5.0）
+ABIS="arm64-v8a armeabi-v7a" API=24 ANDROID_NDK_HOME=/path/to/android-ndk ./build-android.sh
+```
+
+脚本会自动下载并静态编译 TagLib v2.1.1（可通过 `TAGLIB_VERSION` 覆盖），产物位于 `build-android/ncmdump-<abi>`。推送到设备运行：
+
+```shell
+adb push build-android/ncmdump-arm64-v8a /data/local/tmp/ncmdump
+adb shell chmod 755 /data/local/tmp/ncmdump
+adb shell /data/local/tmp/ncmdump -h
+
+# 处理设备上的文件，例如
+adb shell /data/local/tmp/ncmdump -d /sdcard/Download/netease/cloudmusic/Music
+```
+
+注意：从 Android 10 开始，`/sdcard` 分区不可执行，二进制必须放在 `/data/local/tmp` 等可执行目录下再运行。
+
 ---
 
 你可以在 `build` 文件夹下找到编译好的二进制文件，以及一个可供其它项目使用的动态库(Windows Only)，使用方法见仓库的 `example` 文件夹
